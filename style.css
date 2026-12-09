@@ -1,0 +1,317 @@
+
+
+/* =========================================
+   RED BLACK PREMIUM - RPL SMKN 9 MEDAN
+========================================= */
+
+:root {
+    --merah: #e50914;
+    --merah-gelap: #99000a;
+    --hitam: #090909;
+    --hitam-card: #171717;
+    --abu: #252525;
+    --putih: #ffffff;
+}
+
+/* LATAR BELAKANG */
+body {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(229,9,20,.15), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(180,0,10,.12), transparent 35%),
+        #0b0b0b !important;
+    color: #eeeeee !important;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(120deg, #080808, #570008, #e50914) !important;
+    color: white !important;
+    border: 1px solid #e50914 !important;
+    box-shadow: 0 5px 25px rgba(229,9,20,.35) !important;
+}
+
+/* LOGO */
+.brand .logo,
+.header .logo {
+    color: white !important;
+    text-shadow: 0 0 12px rgba(255,0,0,.6);
+}
+
+/* MENU NAVIGASI */
+.nav-links a {
+    background: linear-gradient(135deg, #252525, #101010) !important;
+    color: white !important;
+    border: 1px solid #a9000b !important;
+    box-shadow: 0 4px 12px rgba(229,9,20,.15) !important;
+}
+
+.nav-links a:hover {
+    background: linear-gradient(135deg, #e50914, #750008) !important;
+    color: white !important;
+    box-shadow: 0 0 18px rgba(229,9,20,.7) !important;
+}
+
+/* MENU AKTIF */
+.nav-links a.active {
+    background: linear-gradient(135deg, #e50914, #850008) !important;
+    color: white !important;
+}
+
+/* SIDEBAR KIRI */
+.sidebar-kiri {
+    background: linear-gradient(160deg, #1c1c1c, #080808) !important;
+    color: white !important;
+    border: 1px solid #a9000b !important;
+    box-shadow: 0 5px 22px rgba(229,9,20,.2) !important;
+}
+
+.sidebar-kiri h3 {
+    color: #ff3039 !important;
+}
+
+.sidebar-kiri ul li {
+    color: #eeeeee !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+.sidebar-kiri ul li:hover {
+    background: rgba(229,9,20,.2) !important;
+    color: #ff3039 !important;
+}
+
+/* KONTEN UTAMA */
+.konten-utama {
+    background: linear-gradient(145deg, #181818, #090909) !important;
+    color: #eeeeee !important;
+    border: 1px solid #383838 !important;
+    box-shadow: 0 8px 25px rgba(229,9,20,.13) !important;
+}
+
+.konten-utama h1,
+.konten-utama h2,
+.konten-utama h3 {
+    color: #ff3039 !important;
+}
+
+/* KARTU */
+.card {
+    background: linear-gradient(145deg, #252525, #101010) !important;
+    color: white !important;
+    border: 1px solid #650008 !important;
+    box-shadow: 0 5px 18px rgba(229,9,20,.15) !important;
+    transition: all .4s ease !important;
+}
+
+/* HOVER KARTU */
+.card:hover {
+    background: linear-gradient(145deg, #360006, #171717) !important;
+    border-color: #ff1b25 !important;
+    transform: translateY(-8px) !important;
+    box-shadow:
+        0 12px 28px rgba(229,9,20,.3),
+        0 0 18px rgba(229,9,20,.3) !important;
+}
+
+/* GAMBAR KARTU */
+.card img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 12px !important;
+    display: block !important;
+    transition: transform .5s ease !important;
+}
+
+.card:hover img {
+    transform: scale(1.045) !important;
+}
+
+/* JUDUL DAN DESKRIPSI KARTU */
+.card h4 {
+    color: #ff3039 !important;
+    font-weight: 800 !important;
+}
+
+.card p {
+    color: #dddddd !important;
+    line-height: 1.7;
+}
+
+/* WIDGET PROMO */
+.widget-promo {
+    background: linear-gradient(155deg, #2b0004, #111111, #1c1c1c) !important;
+    color: white !important;
+    border: 1px solid #a9000b !important;
+    box-shadow: 0 8px 25px rgba(229,9,20,.25) !important;
+}
+
+.widget-promo h3 {
+    color: #ff3039 !important;
+}
+
+.promo-box {
+    background: #242424 !important;
+    color: white !important;
+    border: 1px solid #650008 !important;
+}
+
+.promo-box strong {
+    color: #ff3039 !important;
+}
+
+.promo-box p {
+    color: #eeeeee !important;
+}
+
+.promo-box:hover {
+    background: #3a080c !important;
+    box-shadow: 0 0 15px rgba(229,9,20,.35) !important;
+}
+
+/* TOMBOL HAMBURGER */
+.hamburger-btn,
+.menu-toggle {
+    background: linear-gradient(135deg, #e50914, #800008) !important;
+    color: white !important;
+    border: 1px solid #ff3039 !important;
+    box-shadow: 0 4px 15px rgba(229,9,20,.4) !important;
+    cursor: pointer;
+}
+
+.hamburger-btn:hover,
+.menu-toggle:hover {
+    box-shadow: 0 0 20px rgba(229,9,20,.7) !important;
+}
+
+/* MENU DROPDOWN HP */
+.nav-menu {
+    background: #151515 !important;
+    border: 1px solid #e50914 !important;
+    box-shadow: 0 8px 25px rgba(229,9,20,.3) !important;
+}
+
+.nav-menu a {
+    color: white !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+.nav-menu a:hover {
+    background: #850008 !important;
+    color: white !important;
+}
+
+/* CHATBOT */
+.chat-toggle {
+    background: linear-gradient(135deg, #e50914, #800008) !important;
+    color: white !important;
+    box-shadow: 0 0 18px rgba(229,9,20,.5) !important;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(110deg, #080808, #850008, #e50914) !important;
+    color: white !important;
+    border: 1px solid #e50914 !important;
+    box-shadow: 0 5px 20px rgba(229,9,20,.25) !important;
+}
+
+/* EFEK CAHAYA HEADER */
+.header::before {
+    background: rgba(255,255,255,.15) !important;
+}
+
+/* EFEK CAHAYA KARTU */
+.card::before {
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,40,40,.3),
+        transparent
+    ) !important;
+}
+
+/* JIKA LAYAR DIPUTAR LANDSCAPE */
+@media screen and (max-width: 850px) and (orientation: landscape) {
+    .header {
+        background: linear-gradient(
+            120deg,
+            #080808,
+            #800008,
+            #e50914
+        ) !important;
+        border-color: #ff3039 !important;
+    }
+}
+
+/* TAMPILAN TABLET */
+@media screen and (min-width: 601px) and (max-width: 1023px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* TAMPILAN HP */
+@media screen and (max-width: 600px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header,
+    .konten-utama,
+    .card {
+        border-radius: 14px;
+    }
+}
+
+/* ANIMASI */
+@keyframes redGlow {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(229,9,20,.2);
+    }
+    50% {
+        box-shadow: 0 0 22px rgba(229,9,20,.6);
+    }
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* PERBAIKAN UKURAN LOGO */
+.header img,
+.brand img,
+.logo img {
+    width: 55px !important;
+    height: 55px !important;
+    max-width: 55px !important;
+    object-fit: contain !important;
+}
+
+/* PERBAIKAN HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 85px;
+    padding: 15px 24px;
+}
+
+/* LOGO DAN NAMA SEKOLAH */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* GAMBAR KARTU */
+.card img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+}

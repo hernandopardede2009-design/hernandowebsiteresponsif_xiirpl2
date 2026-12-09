@@ -1,0 +1,1074 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPL SMKN 9 Medan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --merah: #e50914;
+    --merah-terang: #ff3039;
+    --merah-gelap: #750008;
+    --hitam: #090909;
+    --putih: #ffffff;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    background:
+        radial-gradient(circle at top left, #350006, transparent 35%),
+        #0b0b0b;
+    color: #eeeeee;
+}
+
+/* LAYOUT */
+.page-wrapper {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    grid-template-areas:
+        "header header header"
+        "left main right"
+        "footer footer footer";
+    gap: 18px;
+    max-width: 1600px;
+    margin: auto;
+    padding: 15px;
+}
+
+/* HEADER */
+.header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 22px;
+    min-height: 90px;
+    background: linear-gradient(110deg, #080808, #650008, #e50914);
+    border: 1px solid #bd101a;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(229,9,20,.25);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* NAVIGASI */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    background: #1b1b1b;
+    border: 1px solid #b9000c;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    background: var(--merah);
+    box-shadow: 0 0 18px rgba(229,9,20,.6);
+    transform: translateY(-3px);
+}
+
+/* HAMBURGER */
+.hamburger-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: var(--merah);
+    border: 1px solid white;
+    border-radius: 9px;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* MENU CEPAT */
+.sidebar-kiri {
+    grid-area: left;
+    background: linear-gradient(160deg, #260005, #111111);
+    border: 1px solid #a9000b;
+    border-radius: 15px;
+    padding: 20px;
+    height: fit-content;
+    box-shadow: 0 5px 20px rgba(229,9,20,.15);
+}
+
+.sidebar-kiri h3 {
+    color: #ff3039;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.sidebar-kiri ul {
+    list-style: none;
+}
+
+.sidebar-kiri li {
+    border-bottom: 1px solid #650008;
+}
+
+.sidebar-kiri li a {
+    display: block;
+    padding: 16px 2px;
+    text-decoration: none;
+    color: #eeeeee;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar-kiri li a:hover {
+    color: #ff454d;
+    padding-left: 10px;
+    background: rgba(229,9,20,.10);
+}
+
+/* KONTEN UTAMA */
+.konten-utama {
+    grid-area: main;
+    min-width: 0;
+    background: linear-gradient(145deg, #1b1b1b, #0c0c0c);
+    border: 1px solid #454545;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 25px rgba(229,9,20,.10);
+}
+
+.konten-utama h2 {
+    color: #ff3039;
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* KARTU PROYEK */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    min-width: 0;
+    overflow: hidden;
+    padding: 13px;
+    background: linear-gradient(145deg, #272727, #121212);
+    border: 1px solid #650008;
+    border-radius: 15px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #ff3039;
+    box-shadow: 0 10px 25px rgba(229,9,20,.3);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    transition: .4s;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.card h4 {
+    color: #ff3039;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    margin: 11px 0 5px;
+}
+
+.card p {
+    color: #dddddd;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* INFO PROMO */
+.widget-promo {
+    grid-area: right;
+    height: fit-content;
+    padding: 20px;
+    background: linear-gradient(160deg, #260005, #111111);
+    border: 1px solid #a9000b;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(229,9,20,.15);
+}
+
+.widget-promo h3 {
+    color: #ff3039;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.promo-box {
+    background: #202020;
+    border: 1px solid #750008;
+    border-radius: 12px;
+    padding: 15px;
+    transition: .3s;
+}
+
+.promo-box:hover {
+    background: #390006;
+    border-color: #ff3039;
+    transform: translateY(-3px);
+}
+
+.promo-box strong {
+    display: block;
+    color: #ff454d;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.promo-box p {
+    color: #eeeeee;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+.footer {
+    grid-area: footer;
+    background: linear-gradient(110deg, #080808, #650008, #e50914);
+    border: 1px solid #b9000c;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+}
+
+/* ==================================
+   TOMBOL CHATBOT POJOK KANAN BAWAH
+================================== */
+
+.chat-toggle {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 68px;
+    height: 68px;
+    border: 2px solid #ff555d;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e50914, #750008);
+    color: white;
+    font-size: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(229,9,20,.6);
+    z-index: 9999;
+    transition: .3s;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 28px #e50914;
+}
+
+/* ANIMASI TOMBOL ROBOT */
+.chat-toggle span {
+    display: inline-block;
+    animation: robotMove 2s infinite;
+}
+
+@keyframes robotMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* KOTAK CHATBOT */
+.chat-box {
+    display: none;
+    position: fixed;
+    bottom: 105px;
+    right: 22px;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    height: 520px;
+    max-height: 75vh;
+    background: #111111;
+    border: 1px solid #e50914;
+    border-radius: 17px;
+    overflow: hidden;
+    flex-direction: column;
+    box-shadow: 0 8px 30px rgba(229,9,20,.3);
+    z-index: 9999;
+}
+
+.chat-box.active {
+    display: flex;
+}
+
+/* HEADER CHATBOT */
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: linear-gradient(120deg, #080808, #850008, #e50914);
+    color: white;
+}
+
+.chat-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bot-logo {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #250004;
+    border: 2px solid #ff3039;
+    border-radius: 50%;
+    font-size: 23px;
+    box-shadow: 0 0 12px rgba(229,9,20,.5);
+    flex-shrink: 0;
+}
+
+.chat-header h3 {
+    font-size: 15px;
+}
+
+.chat-header p {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.chat-close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* PESAN CHAT */
+.chat-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #111111;
+}
+
+.bot-message,
+.user-message {
+    max-width: 90%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.bot-message {
+    background: #292929;
+    color: white;
+    border-bottom-left-radius: 3px;
+    margin-right: auto;
+}
+
+.user-message {
+    background: #850008;
+    color: white;
+    border-bottom-right-radius: 3px;
+    margin-left: auto;
+}
+
+/* PERTANYAAN CEPAT */
+.quick-questions {
+    padding: 10px;
+    background: #181818;
+    border-top: 1px solid #444;
+}
+
+.quick-questions p {
+    color: #ff555d;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.quick-questions button {
+    display: inline-block;
+    background: #292929;
+    color: white;
+    border: 1px solid #a9000b;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.quick-questions button:hover {
+    background: #a9000b;
+}
+
+/* INPUT CHAT */
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #181818;
+    border-top: 1px solid #444;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    background: #252525;
+    color: white;
+    border: 1px solid #a9000b;
+    border-radius: 20px;
+    outline: none;
+    font-size: 12px;
+}
+
+.chat-input-area input:focus {
+    border-color: #ff3039;
+}
+
+.chat-input-area input::placeholder {
+    color: #bbbbbb;
+}
+
+.chat-input-area button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* TABLET */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .page-wrapper {
+        grid-template-columns: 180px minmax(0, 1fr);
+        grid-template-areas:
+            "header header"
+            "left main"
+            "right right"
+            "footer footer";
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 768px) {
+    .page-wrapper {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        gap: 14px;
+    }
+
+    .header {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .brand {
+        flex: 1;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .hamburger-btn {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        order: 3;
+    }
+
+    .header.menu-open .nav-links {
+        display: flex;
+    }
+
+    .nav-links a {
+        text-align: center;
+        width: 100%;
+    }
+
+    .sidebar-kiri,
+    .widget-promo {
+        width: 100%;
+    }
+
+    .konten-utama {
+        padding: 15px;
+    }
+
+    .konten-utama h2 {
+        font-size: 18px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card img {
+        height: 145px;
+    }
+
+    .chat-box {
+        right: 10px;
+        bottom: 95px;
+        width: calc(100vw - 20px);
+        max-height: 75vh;
+    }
+
+    .chat-toggle {
+        right: 15px;
+        bottom: 15px;
+        width: 62px;
+        height: 62px;
+        font-size: 32px;
+    }
+}
+
+/* HP KECIL */
+@media (max-width: 480px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 190px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+}
+
+/* LANDSCAPE */
+@media (max-width: 850px) and (orientation: landscape) {
+    .header {
+        background: linear-gradient(120deg, #080808, #850008, #e50914);
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TANTANGAN: BANNER BERUBAH WARNA
+   Layar di bawah 850px dan posisi landscape
+*/
+
+@media (max-width: 850px) and (orientation: landscape) {
+
+   @media (max-width: 850px) and (orientation: landscape) {
+
+    .header {
+        background: #e50914;
+        border: 2px solid #ff3039;
+        box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+    }
+
+    .logo {
+        color: white;
+    }
+
+
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="header" id="beranda">
+
+        <div class="brand">
+            <img src="logosmkn.png" alt="Logo SMKN 9 Medan">
+            <div class="logo">RPL SMKN 9 MEDAN</div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#beranda">Beranda</a>
+            <a href="#kurikulum">Kurikulum</a>
+            <a href="#karya">Karya Siswa</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+
+        <button class="hamburger-btn" id="menuBtn"
+                aria-label="Buka menu" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+    <!-- MENU CEPAT -->
+    <aside class="sidebar-kiri" id="kurikulum">
+
+        <h3>Menu Cepat</h3>
+
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#karya">Karya Siswa</a></li>
+            <li><a href="#kurikulum">Pembelajaran RPL</a></li>
+            <li><a href="#kontak">Informasi Sekolah</a></li>
+            <li><a href="#kontak">Info PKL & LSP</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="konten-utama" id="karya">
+
+        <h2>Berita & Proyek Terbaru Kelas XII RPL</h2>
+
+        <div class="card-grid">
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&auto=format&fit=crop"
+                     alt="Aplikasi Inventaris QR">
+                <h4>Aplikasi Inventaris QR</h4>
+                <p>Sistem peminjaman alat laboratorium berbasis web responsif dengan pemindai QR Code.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop"
+                     alt="Portal CBT Online">
+                <h4>Portal CBT Online</h4>
+                <p>Platform ujian berbasis komputer yang adaptif pada desktop lab maupun smartphone.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop"
+                     alt="E-Katalog Produk PKK">
+                <h4>E-Katalog Produk PKK</h4>
+                <p>Etalase digital karya kreatif siswa jurusan Rekayasa Perangkat Lunak.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&auto=format&fit=crop"
+                     alt="Proyek Website Sekolah">
+                <h4>Proyek Website Sekolah</h4>
+                <p>Pengembangan website sekolah sebagai media informasi dan komunikasi digital.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&auto=format&fit=crop"
+                     alt="Belajar Coding">
+                <h4>Belajar Coding</h4>
+                <p>Kegiatan belajar HTML, CSS, dan JavaScript untuk meningkatkan kemampuan pemrograman siswa.</p>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop"
+                     alt="Sistem Kasir Digital">
+                <h4>Sistem Kasir Digital</h4>
+                <p>Aplikasi untuk membantu transaksi penjualan.</p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- INFO PROMO -->
+    <aside class="widget-promo" id="kontak">
+
+        <h3>Info & Promo Lab</h3>
+
+        <div class="promo-box">
+            <strong>Uji Kompetensi LSP!</strong>
+            <p>
+                Persiapkan portofolio website responsif
+                dan keterampilan pemrograman sebelum
+                mengikuti jadwal asesmen.
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            &copy; 2026 Jurusan RPL SMK Negeri 9 Medan
+            – Modul Pemrograman Web Lanjut
+        </p>
+    </footer>
+
+</div>
+
+
+<!-- ==================================
+     TOMBOL CHATBOT ROBOT
+     IKON ROBOT ADA DI TOMBOL INI
+================================== -->
+
+<button class="chat-toggle" id="chatToggle"
+        aria-label="Buka chatbot">
+    <span>🤖</span>
+</button>
+
+
+<!-- KOTAK CHATBOT -->
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+
+        <div class="chat-brand">
+            <div class="bot-logo">🤖</div>
+
+            <div>
+                <h3>Asisten Virtual RPL</h3>
+                <p>Informasi SMKN 9 Medan</p>
+            </div>
+        </div>
+
+        <button class="chat-close" id="chatClose"
+                aria-label="Tutup chatbot">
+            &times;
+        </button>
+
+    </div>
+
+    <!-- PESAN CHAT -->
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="bot-message">
+            Halo! 👋 Selamat datang di SMKN 9 Medan.
+
+            Saya adalah asisten virtual yang siap membantu
+            menjawab pertanyaan tentang sekolah dan jurusan RPL.
+
+            Silakan pilih pertanyaan di bawah atau ketik pertanyaanmu!
+        </div>
+
+    </div>
+
+    <!-- PERTANYAAN CEPAT -->
+    <div class="quick-questions">
+
+        <p>PERTANYAAN TENTANG SEKOLAH & RPL</p>
+
+        <button onclick="quickAsk('Apa itu jurusan RPL?')">
+            Apa itu RPL?
+        </button>
+
+        <button onclick="quickAsk('Apa saja yang dipelajari di RPL?')">
+            Materi RPL
+        </button>
+
+        <button onclick="quickAsk('Apa saja jurusan di SMKN 9 Medan?')">
+            Jurusan Sekolah
+        </button>
+
+        <button onclick="quickAsk('Bagaimana kegiatan PKL siswa RPL?')">
+            Kegiatan PKL
+        </button>
+
+        <button onclick="quickAsk('Apa saja peluang kerja lulusan RPL?')">
+            Peluang Kerja
+        </button>
+
+        <button onclick="quickAsk('Di mana alamat SMKN 9 Medan?')">
+            Alamat Sekolah
+        </button>
+
+    </div>
+
+    <!-- INPUT CHAT -->
+    <div class="chat-input-area">
+
+        <input type="text" id="chatInput"
+               placeholder="Tulis pertanyaan kamu..."
+               aria-label="Pertanyaan chatbot">
+
+        <button id="sendBtn" aria-label="Kirim pesan">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* MENU HAMBURGER */
+
+const menuHeader = document.querySelector(".header");
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.addEventListener("click", function() {
+
+    const terbuka = menuHeader.classList.toggle("menu-open");
+
+    menuBtn.innerHTML = terbuka ? "&times;" : "☰";
+
+    menuBtn.setAttribute("aria-expanded", terbuka);
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        menuHeader.classList.remove("menu-open");
+        menuBtn.innerHTML = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+/* BUKA DAN TUTUP CHATBOT */
+
+const chatBox = document.getElementById("chatBox");
+const chatToggle = document.getElementById("chatToggle");
+
+chatToggle.addEventListener("click", function() {
+
+    chatBox.classList.toggle("active");
+
+});
+
+document.getElementById("chatClose").addEventListener("click", function() {
+
+    chatBox.classList.remove("active");
+
+});
+
+
+/* MENAMPILKAN PESAN */
+
+function addMessage(message, type) {
+
+    const messages = document.getElementById("chatMessages");
+    const div = document.createElement("div");
+
+    div.className = type + "-message";
+    div.textContent = message;
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+
+}
+
+
+/* JAWABAN CHATBOT */
+
+function getAnswer(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes("alamat") || q.includes("lokasi")) {
+        return "SMKN 9 Medan beralamat di:\n\nJl. Patriot No. 20 A, Kelurahan Lalang, Kecamatan Medan Sunggal, Kota Medan, Sumatera Utara 20123.";
+    }
+
+    if (q.includes("kepala sekolah") || q.includes("kepsek")) {
+        return "Kepala SMKN 9 Medan adalah Ibu Cahyani Monalista Harefa, S.Pd., M.Si.";
+    }
+
+    if (q.includes("jurusan") || q.includes("program keahlian")) {
+        return "Jurusan di SMKN 9 Medan antara lain:\n\n1. Teknik Komputer dan Jaringan (TKJ)\n2. Rekayasa Perangkat Lunak (RPL)\n3. Animasi\n4. Desain Komunikasi Visual (DKV).";
+    }
+
+    if (q.includes("apa itu rpl") || q.includes("pengertian rpl") || q.includes("rpl adalah")) {
+        return "RPL adalah singkatan dari Rekayasa Perangkat Lunak.\n\nJurusan ini mempelajari proses pembuatan, pengembangan, pengujian, dan pemeliharaan perangkat lunak.\n\nSiswa belajar membuat website, aplikasi, mengelola database, serta merancang tampilan aplikasi.";
+    }
+
+    if (q.includes("materi") || q.includes("dipelajari") || q.includes("pelajaran") || q.includes("belajar rpl")) {
+        return "Materi pembelajaran RPL antara lain:\n\n1. HTML\n2. CSS\n3. JavaScript\n4. PHP\n5. Database dan SQL\n6. UI/UX Design\n7. Algoritma dan pemrograman\n8. Pengembangan aplikasi.";
+    }
+
+    if (q.includes("pkl") || q.includes("magang") || q.includes("praktik kerja")) {
+        return "PKL atau Praktik Kerja Lapangan merupakan kegiatan pembelajaran di dunia kerja.\n\nMelalui PKL, siswa RPL dapat menerapkan keterampilan yang telah dipelajari, mengenal lingkungan industri, dan memperoleh pengalaman kerja secara langsung.";
+    }
+
+    if (q.includes("prospek") || q.includes("peluang kerja") || q.includes("lulusan rpl") || q.includes("karier")) {
+        return "Peluang karier lulusan RPL antara lain:\n\n1. Web Developer\n2. Front-End Developer\n3. Back-End Developer\n4. Software Developer\n5. UI/UX Designer\n6. Database Administrator\n7. Quality Assurance Tester\n8. Mobile App Developer.";
+    }
+
+    if (q.includes("website") || q.includes("web")) {
+        return "Siswa RPL belajar membuat website menggunakan HTML, CSS, JavaScript, PHP, dan database.\n\nWebsite dapat digunakan sebagai media informasi, toko online, sistem sekolah, dan berbagai kebutuhan lainnya.";
+    }
+
+    if (q.includes("coding") || q.includes("programming")) {
+        return "Coding adalah kegiatan menulis instruksi menggunakan bahasa pemrograman agar komputer dapat menjalankan suatu perintah.\n\nDi RPL, siswa belajar coding secara bertahap menggunakan berbagai bahasa pemrograman.";
+    }
+
+    if (q.includes("ui") || q.includes("ux") || q.includes("desain aplikasi")) {
+        return "UI (User Interface) berhubungan dengan tampilan aplikasi, sedangkan UX (User Experience) berhubungan dengan pengalaman dan kenyamanan pengguna saat menggunakan aplikasi.";
+    }
+
+    if (q.includes("guru tamu") || q.includes("industri")) {
+        return "Kegiatan guru tamu industri memberikan kesempatan kepada siswa untuk mendapatkan wawasan langsung dari praktisi perusahaan tentang dunia kerja dan perkembangan teknologi.";
+    }
+
+    if (q.includes("tkj")) {
+        return "Teknik Komputer dan Jaringan (TKJ) mempelajari perakitan komputer, instalasi, serta pembangunan dan pengelolaan jaringan komputer.";
+    }
+
+    if (q.includes("animasi")) {
+        return "Jurusan Animasi mempelajari pembuatan gambar digital, karakter, pemodelan 3D, dan animasi.";
+    }
+
+    if (q.includes("dkv")) {
+        return "Desain Komunikasi Visual (DKV) mempelajari desain grafis, media visual, dan komunikasi kreatif.";
+    }
+
+    if (q.includes("halo") || q.includes("hai") || q.includes("hello")) {
+        return "Halo! 👋 Selamat datang di informasi SMKN 9 Medan. Ada yang ingin kamu ketahui tentang sekolah atau jurusan RPL?";
+    }
+
+    if (q.includes("terima kasih") || q.includes("makasih")) {
+        return "Sama-sama! Semoga informasi tentang SMKN 9 Medan dan jurusan RPL bermanfaat!";
+    }
+
+    return "Maaf, saya belum memahami pertanyaan tersebut.\n\nKamu bisa bertanya tentang:\n\n• Alamat sekolah\n• Kepala sekolah\n• Daftar jurusan\n• Pengertian RPL\n• Materi pembelajaran\n• Kegiatan PKL\n• Peluang kerja RPL\n• Website dan coding.";
+
+}
+
+
+/* KIRIM PESAN */
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+    const question = input.value.trim();
+
+    if (question === "") return;
+
+    addMessage(question, "user");
+
+    const answer = getAnswer(question);
+
+    input.value = "";
+
+    setTimeout(function() {
+
+        addMessage(answer, "bot");
+
+    }, 350);
+
+}
+
+
+/* PERTANYAAN CEPAT */
+
+function quickAsk(question) {
+
+    document.getElementById("chatInput").value = question;
+
+    sendMessage();
+
+}
+
+
+/* TOMBOL KIRIM */
+
+document.getElementById("sendBtn").addEventListener("click", sendMessage);
+
+
+/* ENTER UNTUK MENGIRIM */
+
+document.getElementById("chatInput").addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
